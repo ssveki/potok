@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Поток | Аренда велосипеда</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/ride.css">
+    <!-- Leaflet CSS + JS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body style="max-width: 768px; margin: auto; background-color: #3D3A37;">
+<div class="app">
+    <!-- ==================== ЭКРАН КАРТЫ ==================== -->
+    <div class="screen-map" id="screen-map">
+        <div id="map" class="map-container"></div>
+
+        <!-- Затемнение (оверлей) с глобальной кнопкой закрытия -->
+        <div class="map-overlay" id="map-overlay">
+            <button class="btn-close-panel" id="global-close-btn"></button>
+        </div>
+
+        <!-- Мини-таймер (показывается только во время поездки) -->
+        <div class="mini-timer" id="mini-timer" style="display: none;">
+            <div class="mini-timer-value" id="mini-timer-value">00:00</div>
+            <div class="mini-timer-cost" id="mini-timer-cost">0 руб</div>
+        </div>
+
+        <!-- Верхняя панель поиска -->
+        <div class="search-panel">
+            <div class="input-wrapper">
+                <div class="search-icon"></div>
+                <span>Постройте маршрут</span>
+            </div>
+        </div>
+
+        <!-- Нижняя панель (кнопка сканирования + навигация) -->
+        <div class="bottom" id="main-bottom">
+            <button class="btn btn--yellow btn-scan" id="btn-scan-main">Сканировать QR-код</button>
+            <div class="bottom-panel">
+                <nav class="bottom-nav">
+                    <a href="#" class="nav-item" data-screen="menu">
+                        <div class="nav-icon nav-icon--menu"></div>
+                        <span>Меню</span>
+                    </a>
+                    <a href="ride.html" class="nav-item active" data-screen="map">
+                        <div class="nav-icon nav-icon--map"></div>
+                        <span>Карта</span>
+                    </a>
+                    <a href="profile.html" class="nav-item" data-screen="profile">
+                        <div class="nav-icon nav-icon--profile"></div>
+                        <span>Профиль</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ЭКРАН СКАНИРОВАНИЯ QR ==================== -->
+    <!-- Экран сканирования QR -->
+<div class="screen-scan" id="screen-scan" style="display: none;">
+    <!-- Фоновое изображение (QR-код или любая картинка) -->
+    <img src="css/img/qr.png" alt="QR-фон" class="scan-bg-img">
+    <!-- Затемнение с прозрачным квадратом посередине -->
+    <img src="css/img/blackout.png" alt="Затемнение" class="scan-overlay-img">
+    <!-- Кнопка закрытия -->
+    <button class="btn-close-panel" id="close-scan-btn"></button>
+    <!-- Текст инструкции -->
+    <div class="scan-text">Отсканируйте QR-код на руле велосипеда для начала поездки</div>
+    <!-- Нижняя панель (кнопка + навигация) – без изменений -->
+    <div class="bottom">
+        <button class="btn btn--yellow btn-scan" id="btn-scan-confirm">Сканировать QR-код</button>
+        <div class="bottom-panel">
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item" data-screen="menu">
+                    <div class="nav-icon nav-icon--menu"></div>
+                    <span>Настройки</span>
+                </a>
+                <a href="#" class="nav-item active" data-screen="map">
+                    <div class="nav-icon nav-icon--map"></div>
+                    <span>Карта</span>
+                </a>
+                <a href="#" class="nav-item" data-screen="profile">
+                    <div class="nav-icon nav-icon--profile"></div>
+                    <span>Профиль</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+</div>
+
+    <!-- ==================== ПАНЕЛЬ ИНФОРМАЦИИ О ВЕЛОСИПЕДЕ ==================== -->
+    <div class="bike-info-panel" id="bike-info-panel" style="display: none;">
+        <div class="bike-card-panel">
+            <div class="bike-card">
+                <div class="bike-header">
+                    <img src="css/img/bike-walk.jpg" alt="Велосипед" class="bike-img" id="bike-img">
+                    <div class="bike-details">
+                        <div class="bike-name" id="bike-name">Прогулочный</div>
+                        <div class="bike-number" id="bike-number">#957068</div>
+                        <div class="bike-actions">
+                            <button class="icon-btn icon-sound"></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tariffs-slider" id="tariffs-slider">
+                    <div class="tariff-card active" data-tariff="minute" data-price="30">
+                        <div class="tariff-name">Поминутный</div>
+                        <div class="tariff-desc">Старт 30 руб.<br>Минута 4 руб.</div>
+                        <div class="tariff-price">30 руб.</div>
+                    </div>
+                    <div class="tariff-card" data-tariff="daily" data-price="200">
+                        <div class="tariff-name">Суточный</div>
+                        <div class="tariff-desc">Старт 30 руб.<br>далее поминутно</div>
+                        <div class="tariff-price">200 руб.</div>
+                    </div>
+                    <div class="tariff-card" data-tariff="monthly" data-price="700">
+                        <div class="tariff-name">Месячный</div>
+                        <div class="tariff-desc">Старт 30 руб.<br>далее поминутно</div>
+                        <div class="tariff-price">700 руб.</div>
+                    </div>
+                    <div class="tariff-card" data-tariff="season" data-price="2500">
+                        <div class="tariff-name">Сезонный</div>
+                        <div class="tariff-desc">Старт 30 руб.<br>далее поминутно</div>
+                        <div class="tariff-price">2500 руб.</div>
+                    </div>
+                </div>
+                
+                <div class="menu-links">
+                    <div class="insurance-row">
+                        <div><span class="insurance-title">Страховка</span><br><span class="insurance-price">29 руб.</span></div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <a href="#" class="insurance-more">Подробнее</a>
+                    </div>
+                    <a class="menu-link">
+                        <span class="menu-link__text">Помощь</span>
+                        <span class="menu-link__arrow"></span>
+                    </a>
+                    <a class="menu-link">
+                        <span class="menu-link__text">Велосипед сломан</span>
+                        <span class="menu-link__arrow"></span>
+                    </a>
+                </div>
+                <button class="btn btn--yellow btn-start-ride" id="btn-start-ride">Начать поездку</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ПАНЕЛЬ АКТИВНОЙ ПОЕЗДКИ ==================== -->
+    <div class="ride-panel" id="ride-panel" style="display: none;">
+        <div class="ride-card">
+            <div class="ride-status">Поездка начата!</div>
+            <div class="timer">
+                <div class="timer-label">Вы едите на протяжении</div>
+                <div class="timer-value" id="timer-value">00:00:00</div>
+                <div class="timer-cost" id="timer-cost">= 30 руб.</div>
+            </div>
+            <div class="bike-mini">
+                <img src="css/img/bike-walk.jpg" alt="Велосипед" class="bike-img-mini" id="ride-bike-img">
+                <div class="bike-mini-details">
+                    <div class="bike-name" id="ride-bike-name">Прогулочный</div>
+                    <div class="bike-number" id="ride-bike-number">#957068</div>
+                    <div class="bike-actions">
+                        <button class="icon-btn icon-sound"></button>
+                        <button class="icon-btn icon-lock"></button>
+                    </div>
+                </div>
+            </div>
+            <a class="menu-link">
+                <span class="menu-link__text">Помощь</span>
+                <span class="menu-link__arrow"></span>
+            </a>
+            <button class="btn btn--green btn-end-ride" id="btn-end-ride">Закончить поездку</button>
+        </div>
+    </div>
+</div>
+
+<script src="css/ride.js"></script>
+</body>
+</html>

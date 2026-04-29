@@ -1,0 +1,588 @@
+/* ========== HERO ========== */
+.hero {
+	position: relative;
+}
+.hero__bg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 0;
+}
+.hero__overlay {
+	position: relative;
+	background: rgba(46, 43, 40, 0.5);
+	width: 100%;
+	min-height: 724px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+.hero__content {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 80px;
+}
+.hero__content--text{
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+.hero__title {
+	color: var(--white-snow);
+}
+.hero__subtitle {
+	color: var(--white-snow);
+	font-size: 32px;
+}
+
+@media (min-width: 320px) {
+	.hero__bg {
+		background: url('img/bikes-on-square.jpg') bottom right -110px/cover no-repeat;
+	}
+	.hero__overlay {
+		min-height: 583px;
+	}
+}
+@media (min-width: 768px) {
+	.hero__bg {
+		background: url('img/bikes-on-square.jpg') bottom/cover no-repeat;
+	}
+}
+@media (min-width: 1024px) {
+	.hero__overlay {
+		min-height: 724px;
+	}
+}
+/* Блок "Виды велосипедов" */
+.bike-types {
+  margin-bottom: 80px;
+}
+.bike-types .container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 80px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.bike-types__title {
+  font-size: 32px;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 48px;
+  color: var(--black-brown);
+}
+.bike-types__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+.bike-card {
+  flex: 1 1 280px;
+  max-width: 400px;
+  padding: 16px 8px;
+  border-radius: 16px;
+  outline: var(--border-width) solid var(--khaki);
+  text-align: center;
+  background: var(--white-snow);
+  box-shadow: var(--shadow-normal);
+  transition: box-shadow 0.2s;
+}
+.bike-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+.bike-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+  margin-bottom: 24px;
+  display: block;
+}
+.bike-card__title {
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.bike-card__text {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* ========== Планшет (768px - 1024px): три карточки в строку, картинка меньше ========== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .bike-types .container {
+    padding: 0 32px;
+  }
+  .bike-types__grid {
+    flex-wrap: nowrap;           /* не переносить строку */
+    gap: 24px;
+  }
+  .bike-card {
+    flex: 0 0 calc(33.333% - 16px); /* ширина ровно треть с учётом gap */
+    max-width: none;
+    padding: 12px 8px;
+  }
+  .bike-card img {
+    width: 80%;                  /* уменьшаем картинку */
+    max-width: 200px;
+    margin: 0 auto 16px;
+  }
+  .bike-card__title {
+    font-size: 20px;
+  }
+  .bike-card__text {
+    font-size: 14px;
+  }
+}
+
+/* ========== Мобилка (до 768px): одна колонка ========== */
+@media (max-width: 767px) {
+  .bike-types .container {
+    padding: 0 20px;
+  }
+  .bike-types__title {
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+  .bike-types__grid {
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .bike-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+    width: 100%;
+    padding: 12px 8px;
+  }
+  .bike-card img {
+    width: 280px;
+    height: 280px;
+    margin: 0 auto 16px;
+  }
+  .bike-card__title {
+    font-size: 20px;
+  }
+  .bike-card__text {
+    font-size: 14px;
+  }
+}
+
+/* ========== ШАГИ (КАК НАЧАТЬ ПОЕЗДКУ) ========== */
+/* Блок "Как начать поездку" */
+.steps {
+  margin-bottom: 80px;
+}
+.steps__title {
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+/* Десктопная таблица */
+.steps-desktop {
+  display: block;
+}
+.steps-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 0;
+}
+.steps-table td {
+  padding: 16px;
+  vertical-align: top;
+}
+/* Добавляем отступы между колонками через пустые ячейки */
+.empty {
+  width: 24px;
+  padding: 0;
+}
+.step-header {
+	display: flex;
+	flex-direction: column;
+  	gap: 16px;
+}
+.step-header-row{
+	display: flex;
+	flex-direction: row;
+	gap: 16px;
+}
+.step-number {
+  font-size: 64px;
+  display: inline-block;
+  margin-right: 24px;
+  vertical-align: middle;
+}
+.step-title {
+  font-size: 32px;
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 400px;
+}
+.step-desc {
+  font-size: 20px; 
+}
+.step-img {
+  width: 250px;
+  max-width: 250px;
+}
+.step-img img {
+  width: 250px;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  outline: 1px solid #FFBF00;
+  box-shadow: var(--shadow-normal);
+}
+.note {
+  width: 280px;
+  font-size: 20px !important; 
+  text-align: right;
+}
+.note-top-right {
+  vertical-align: top;
+}
+.note-middle-right {
+  vertical-align: middle;
+}
+.step-desc-qr, .step-desc-parking {
+  font-size: 20px;
+}
+.step-desc-parking {
+	vertical-align: bottom !important;
+ 	max-width: 447px;
+}
+.step-header--right {
+  padding-left: 16px;
+}
+
+/* Адаптив для планшетов – уменьшаем шрифты */
+@media (max-width: 1024px) {
+  .step-number {
+    font-size: 48px;
+  }
+  .step-title {
+    font-size: 24px;
+  }
+  .step-desc, .note {
+    font-size: 16px;
+  }
+  .step-img {
+    width: 200px;
+  }
+}
+
+/* Мобильная версия: таблица скрыта, слайдер без теней и обводок */
+@media (max-width: 768px) {
+  .steps-desktop {
+    display: none;
+  }
+  .steps-mobile {
+    display: block;
+  }
+  .step-slider {
+    display: flex;
+    overflow-x: auto;
+    gap: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .step-card {
+    scroll-snap-align: start;
+    background: #FCFAF5;
+    border-radius: 16px;
+    padding: 2px;
+    box-shadow: none;
+    outline: none;
+  }
+  .step-card__number {
+    font-size: 32px;
+    display: inline-block;
+    margin-right: 12px;
+  }
+  .step-card__title {
+    font-size: 20px;
+    display: inline;
+  }
+  .step-card p {
+    font-size: 14px;
+    margin: 8px 0;
+  }
+  .step-card img {
+    width: 100%;
+    border-radius: 8px;
+    outline: 1px solid #FFBF00;
+    outline-offset: -0.5px;
+    box-shadow: var(--shadow-normal);
+  }
+}
+@media (min-width: 769px) {
+  .steps-mobile {
+    display: none;
+  }
+}
+
+/* ===== Блок правил ===== */
+
+.rules-row-wrapper {
+	overflow-x: auto;
+	scrollbar-width: thin;
+}
+
+.rules-row {
+	display: flex;
+	gap: 16px;
+}
+
+.rule-card {
+	flex-shrink: 0;
+	width: 280px;
+	background: var(--bg-light);
+	border-radius: var(--border-radius);
+	padding: 16px 8px;
+	text-align: center;
+	box-shadow: var(--shadow-normal);
+	transition: box-shadow 0.2s;
+}
+
+.rule-card:hover {
+	box-shadow: var(--shadow-hover);
+}
+
+.rule-card img {
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	object-fit: cover;
+	margin: 0 auto 16px;
+}
+
+.rule-card h3 {
+	font-size: 32px;
+	margin-bottom: 8px;
+}
+
+.rule-card p {
+	font-size: 20px;
+}
+
+.rule-card a {
+	color: var(--khaki);
+	text-decoration: underline;
+}
+
+.rules-row-wrapper:not(:last-child) {
+	margin-bottom: 24px;
+}
+
+/* Планшет: 2 колонки, отступ 32px */
+@media (min-width: 768px) and (max-width: 1023px) {
+	.rules .container {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 32px;
+	}
+
+	.rules .container h2 {
+		grid-column: 1 / -1;
+	}
+
+	.rules-row-wrapper,
+	.rules-row {
+		display: contents;
+		overflow-x: visible;
+	}
+
+	.rule-card {
+		width: 100%;
+		max-width: 320px;
+		margin: 0 auto;
+		flex-shrink: 1;
+	}
+
+	.rules-row-wrapper:first-child {
+		margin-bottom: 0;
+	}
+}
+
+/* Десктоп: две строки, расстояние между строками 32px */
+@media (min-width: 1024px) {
+	.rules-row-wrapper {
+		overflow-x: visible;
+	}
+
+	.rules-row {
+		display: flex;
+		justify-content: space-between;
+		gap: 0;
+	}
+
+	.rule-card {
+		flex-shrink: 0;
+		width: 280px;
+		margin: 0;
+	}
+
+	.rules-row-wrapper:first-child {
+		margin-bottom: 32px;
+	}
+	.rules-row-wrapper:not(:last-child) {
+    	margin-bottom: 32px;
+	}
+}
+
+/* ========== КОНТАКТЫ И ФОРМА ========== */
+.contact__wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 48px;
+	justify-content: space-between;
+}
+.contact__form, .contact__info {
+	flex: 1 1 45%;
+	min-width: 280px;
+}
+.contact__form h2, .contact__info h2 {
+	margin-bottom: 24px;
+	text-align: left;
+}
+.contact__form p {
+	margin-bottom: 16px;
+}
+.input-field {
+	width: 100%;
+	height: 40px;
+	background: var(--white-snow);
+	border: var(--border-width) solid var(--stroke);
+	border-radius: 4px;
+	margin: 16px 0;
+	padding: 8px;
+	outline: none;
+}
+.input-field:focus {
+	border-color: var(--amber);
+}
+.contact__form .btn {
+	margin: 8px 0;
+}
+.policy-text {
+	color: var(--stroke);
+}
+.policy-text a {
+	color: var(--stroke);
+	text-decoration: underline;
+}
+.contact__label {
+	margin-bottom: 8px;
+}
+.contact__list {
+	list-style: none;
+	margin-bottom: 24px;
+}
+.contact__list li {
+	font-size: 20px !important;
+	margin-bottom: 8px;
+}
+.social-icons {
+	display: flex;
+	gap: 24px;
+}
+
+/* ========== АДАПТИВ ДЛЯ ГЛАВНОЙ СТРАНИЦЫ ========== */
+@media (max-width: 1024px) {
+	.steps__notes {
+		display: none; /* скрываем боковые заметки на планшетах */
+	}
+	.steps-grid, .steps__grid {
+		gap: 24px;
+	}
+	.step-card__number {
+		font-size: 48px;
+	}
+	.step-card__title {
+		font-size: 24px;
+	}
+	.step-card p {
+		font-size: 16px;
+	}
+	.rule-card {
+		width: 240px;
+	}
+	.rule-card h3 {
+		font-size: 24px;
+	}
+	.rule-card p {
+		font-size: 16px;
+	}
+}
+@media (max-width: 768px) {
+	/* Шаги – горизонтальный слайдер */
+	.steps-grid, .steps__grid {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		gap: 16px;
+		padding-bottom: 16px;
+		-webkit-overflow-scrolling: touch;
+	}
+	.step-card {
+		flex: 0 0 280px;
+		scroll-snap-align: start;
+		max-width: none;
+	}
+	.step-card__number {
+		font-size: 36px;
+	}
+	.step-card__title {
+		font-size: 18px;
+	}
+	.step-card p {
+		font-size: 14px;
+	}
+	/* Правила – каждая строка скроллится отдельно */
+	.rules-row {
+		justify-content: flex-start;
+		gap: 12px;
+		width: max-content;
+	}
+	.rules-row-wrapper {
+		overflow-x: auto;
+		scrollbar-width: thin;
+	}
+	.rule-card {
+		width: 200px;
+	}
+	.rule-card img {
+		width: 80px;
+		height: 80px;
+	}
+	.rule-card h3 {
+		font-size: 16px;
+	}
+	.rule-card p {
+		font-size: 12px;
+	}
+	/* Контакты в колонку */
+	.contact__wrapper {
+		flex-direction: column;
+		gap: 32px;
+	}
+}
+@media (max-width: 480px) {
+	.bike-card {
+		flex: 1 1 100%;
+		max-width: 100%;
+	}
+	.contact__form--title{
+		font-size: 20px;
+	}
+	.contact__form--text{
+		font-size: 14px;
+	}
+}
+

@@ -1,0 +1,459 @@
+/* ========== ПОДКЛЮЧЕНИЕ ШРИФТА ========== */
+@font-face {
+	font-family: 'TTRounds';
+	src: url('TTRounds-Regular.ttf') format('truetype');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* ========== ПЕРЕМЕННЫЕ ========== */
+:root {
+	--white-snow: #FCFAF5;
+	--black-brown: #2E2B28;
+	--amber: #FFBF00;
+	--khaki: #8B9A46;
+	--bg-light: #F0EDE5;
+	--stroke: #3D3A37;
+	--amber-hover: #FFD633;
+	--khaki-hover: #A3B355;
+	--shadow-normal: 0px 2px 4px 0px rgba(46, 43, 40, 0.10);
+	--shadow-hover: 0px 4px 8px 0px rgba(46, 43, 40, 0.15);
+	--border-radius: 8px;
+	--border-width: 0.5px;
+	--gap-min: 16px;
+}
+
+/* ========== ГЛОБАЛЬНЫЕ СТИЛИ ========== */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'TTRounds', system-ui, -apple-system, sans-serif;
+	background-color: var(--white-snow);
+	color: var(--black-brown);
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+img {
+	max-width: 100%;
+	display: block;
+}
+
+.container {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 0 80px;
+	width: 100%;
+}
+
+section, .cta-banner, .banner {
+	margin-bottom: 80px;
+}
+footer {
+	margin-bottom: 0;
+}
+
+/* ========== ТИПОГРАФИКА ========== */
+h1, .hero__title {
+	font-size: 64px;
+	font-weight: 400;
+	line-height: 1.08;
+}
+h2, .section-title {
+	font-size: 32px;
+	font-weight: 400;
+	line-height: 1.08;
+	text-align: center;
+	margin-bottom: 48px;
+}
+h3 {
+	font-size: 32px;
+	font-weight: 400;
+}
+p {
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 1.2;
+}
+.heading{
+	font-size: 32px;
+}
+@media (max-width: 768px) {
+	.heading{
+		font-size: 20px;
+	}
+}
+.note, .policy-text, .footer__bottom p, .footer__bottom a, .contact__list li {
+	font-size: 14px;
+}
+
+/* ========== КНОПКИ ========== */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	border-radius: var(--border-radius);
+	font-family: inherit;
+	font-size: 20px;
+	font-weight: 400;
+	cursor: pointer;
+	transition: all 0.2s ease;
+	box-shadow: var(--shadow-normal);
+	padding: 12px 48px;
+	text-decoration: none;
+}
+.btn--yellow {
+	background-color: var(--amber);
+	color: var(--black-brown);
+}
+.btn--yellow:hover {
+	background-color: var(--amber-hover);
+	box-shadow: var(--shadow-hover);
+}
+.btn--green {
+	background-color: var(--khaki);
+	color: var(--white-snow);
+}
+.btn--green:hover {
+	background-color: var(--khaki-hover);
+	box-shadow: var(--shadow-hover);
+}
+.btn--small {
+	padding: 8px 16px;
+	font-size: 20px;
+}
+.btn--large {
+	padding: 12px 48px;
+}
+
+/* ========== ШАПКА ========== */
+.header {
+	background-color: var(--white-snow);
+	box-shadow: var(--shadow-normal);
+	padding: 12px 0;
+	position: relative;
+	z-index: 100;
+}
+.header__container {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 0 80px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+.logo {
+	width: 134px;
+	height: 50px;
+	background: url('img/icons/logo.svg') center/cover no-repeat;
+	display: block;
+}
+.nav--desktop {
+	display: flex;
+	align-items: center;
+	gap: 48px;
+}
+.nav__link {
+	font-size: 20px;
+	color: var(--black-brown);
+	text-decoration: none;
+	transition: color 0.2s;
+}
+.nav__link:hover {
+	color: var(--amber);
+}
+/* Бургер (иконка) */
+.burger {
+	display: none;
+	width: 30px;
+	height: 21px;
+	background: url('img/icons/burger.svg') center/contain no-repeat;
+	cursor: pointer;
+	border: none;
+	background-color: transparent;
+}
+.mobile-menu-panel {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: 100%;
+	background: var(--white-snow);
+	box-shadow: var(--shadow-normal);
+	border-radius: 0 0 8px 8px;
+	z-index: 99;
+}
+.mobile-menu-panel.open {
+	display: block;
+}
+.mobile-menu-links {
+	display: flex;
+	justify-content: space-between;
+	padding: 16px 32px;
+}
+.mobile-menu-links a {
+	font-size: 20px;
+	color: var(--black-brown);
+	text-decoration: none;
+}
+@media (max-width: 768px) {
+	.nav--desktop {
+		display: none;
+	}
+	.burger {
+		display: block;
+	}
+	.header__container {
+		position: relative;
+	}
+	.logo {
+		height: 34px;
+		width: 91px; /* 134 * 34 / 50 ≈ 91, сохраняем пропорции */
+		background-size: contain;
+	}
+}
+
+/* ========== БАННЕР CTA ========== */
+.banner {
+	position: relative;
+	width: 100%;
+	min-height: 247px;
+	overflow: hidden;
+}
+.banner__bg {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: url('img/bikes-on-zebra.png') center/cover no-repeat;
+	background-position: 0px -300px;
+	z-index: 0;
+}
+@media (max-width: 768px) {
+	.banner__bg{
+		background-position: 0px -100px;
+	}
+}
+@media (max-width: 768px) {
+	.banner__bg{
+		background-position: 0px 0px;
+	}
+}
+.banner__overlay {
+	position: relative;
+	background: rgba(46, 43, 40, 0.5);
+	width: 100%;
+	min-height: 247px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 1;
+	padding: 48px 20px;
+}
+.banner__container {
+	max-width: 880px;
+	margin: 0 auto;
+	text-align: center;
+	color: var(--bg-light);
+}
+.banner__title {
+	font-size: 32px;
+	margin-bottom: 16px;
+}
+.banner__text {
+	font-size: 20px;
+	margin-bottom: 32px;
+}
+.banner__buttons {
+	display: flex;
+	justify-content: center;
+	gap: 32px;
+	flex-wrap: wrap;
+}
+
+/* ========== ФУТЕР ========== */
+.footer {
+	background: var(--bg-light);
+	padding: 32px 0 16px;
+}
+.footer__container {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 0 80px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 32px;
+	margin-bottom: 32px;
+}
+.footer__brand {
+	max-width: 284px;
+}
+.logo--footer {
+	width: 156px;
+	height: 58px;
+	background: url('img/icons/logo.svg') center/contain no-repeat;
+	background-size: contain;
+	margin-bottom: 16px;
+	display: block;
+}
+.footer__brand p {
+	font-size: 20px;
+}
+.footer__nav {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.footer__link {
+	font-size: 20px;
+	color: var(--black-brown);
+	text-decoration: none;
+	transition: color 0.2s;
+}
+.footer__link:hover {
+	color: var(--amber);
+}
+.footer__contacts-title {
+	font-size: 20px;
+	margin-bottom: 16px;
+}
+.footer__contact-list {
+	list-style: none;
+}
+.footer__contact-list li {
+	font-size: 20px;
+	margin-bottom: 8px;
+}
+.footer__social {
+	display: flex;
+	gap: 22px;
+}
+.social-icon {
+	width: 40px;
+	height: 40px;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	background-size: 60%;
+	background-position: center;
+	background-repeat: no-repeat;
+	box-shadow: var(--shadow-normal);
+	transition: transform 0.25s, box-shadow 0.25s;
+	background-color: transparent;
+}
+.social-icon--tg {
+	background-image: url('img/icons/tg.svg');
+	background-color: var(--amber);
+}
+.social-icon--vk {
+	background-image: url('img/icons/vk.svg');
+	background-color: var(--khaki);
+}
+.social-icon:hover {
+	transform: scale(1.05);
+	box-shadow: var(--shadow-hover);
+}
+.footer__bottom {
+	padding-top: 32px;
+}
+.footer__bottom-inner {
+	max-width: 1440px;
+	margin: 0 auto;
+	padding: 0 80px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+.footer__policy {
+	font-size: 14px;
+	color: var(--stroke);
+	text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+	.footer__container,
+	.footer__bottom-inner {
+		padding: 0 20px;
+	}
+	.logo--footer {
+		width: 120px;
+		height: 45px;
+		background-size: contain;
+		margin-left: 0;
+	}
+}
+@media (max-width: 480px) {
+	.logo--footer {
+		width: 100px;
+		height: 38px;
+	}
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+@media (max-width: 1024px) {
+	.container, .header__container, .footer__container, .footer__bottom-inner {
+		padding-left: 32px;
+		padding-right: 32px;
+	}
+	.hero__title {
+		font-size: 48px;
+	}
+	.hero__subtitle {
+		font-size: 28px;
+	}
+	.banner__title {
+		font-size: 28px;
+	}
+}
+@media (max-width: 768px) {
+	.container, .header__container, .footer__container, .footer__bottom-inner {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+	.hero {
+		margin-bottom: 40px;
+	}
+	h1, .hero__title {
+		font-size: 32px;
+	}
+	.hero__subtitle {
+		font-size: 20px;
+	}
+	.hero__content {
+		gap: 40px;
+	}
+	.banner__buttons {
+		flex-direction: column;
+		gap: 16px;
+	}
+	.banner__buttons .btn {
+		width: 100%;
+	}
+	.footer__container {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.footer__bottom-inner {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+@media (max-width: 480px) {
+	.btn {
+		padding: 8px 24px;
+		font-size: 16px;
+	}
+	.btn--large {
+		padding: 8px 32px;
+	}
+}

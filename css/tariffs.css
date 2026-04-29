@@ -1,0 +1,339 @@
+
+/* ========== ТАРИФЫ ========== */
+.tariffs {
+	margin-bottom: 80px;
+	margin-top: 80px;
+}
+.tariffs__title {
+	font-size: 64px;
+	text-align: center;
+	margin-bottom: 40px;
+}
+.tariffs__grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px;
+	justify-content: center;
+	margin-bottom: 40px;
+}
+.tariff-card {
+	flex: 1 1 280px;
+	max-width: 320px;
+	background: #F0EDE5;
+	border-radius: var(--border-radius);
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	transition: box-shadow 0.2s;
+	box-shadow: var(--shadow-normal);
+}
+.tariff-card:hover {
+	box-shadow: var(--shadow-hover);
+}
+.tariff-card__inner {
+	padding: 16px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 24px;
+}
+.tariff-card__name {
+	font-size: 32px;
+	text-align: center;
+	margin: 0;
+}
+.tariff-card__icon {
+	width: 82px;
+	height: 82px;
+	mask-size: contain;
+	mask-repeat: no-repeat;
+	mask-position: center;
+}
+.tariff-card__prices {
+	font-size: 32px;
+	text-align: center;
+	line-height: 1.2;
+}
+.tariff-card__small {
+	font-size: 20px;
+	display: block;
+}
+.tariff-card__desc {
+	font-size: 20px;
+	text-align: center;
+}
+.tariff-card__btn {
+	width: 100%;
+	border-radius: 8px;
+	padding: 12px;
+}
+.tariffs__notes p {
+	font-size: 20px;
+	margin-bottom: 8px;
+}
+.tariff-card:first-child {
+	min-width: 320px;
+}
+
+/* ========== СТРАХОВАНИЕ ========== */
+.insurance {
+	margin-bottom: 80px;
+}
+.insurance__grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	justify-content: center;
+}
+.insurance-card {
+	flex: 1 1 400px;
+	width: 100%;
+	padding: 32px;
+	border-radius: var(--border-radius);
+	outline: 1px solid var(--amber);
+	background: var(--white-snow);
+}
+.insurance-card h3 {
+	font-size: 32px;
+	text-align: center;
+	margin-bottom: 8px;
+}
+.insurance-card__sub {
+	font-size: 20px;
+	text-align: center;
+	margin-bottom: 24px;
+}
+.insurance-card__list {
+	list-style: none;
+	margin-bottom: 24px;
+}
+.insurance-card__list li {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	font-size: 20px;
+	margin-bottom: 16px;
+}
+.check-yes, .check-no {
+	display: inline-block;
+	width: 30px;
+	height: 24px;
+	background-size: contain;
+	background-repeat: no-repeat;
+}
+.check-yes {
+	background-image: url('img/icons/yes.svg');
+}
+.check-no {
+	background-image: url('img/icons/no.svg');
+}
+.insurance-card__toggle {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 16px;
+	font-size: 20px;
+}
+.toggle-switch {
+	position: relative;
+	display: inline-block;
+	width: 55px;
+	height: 28px;
+}
+.toggle-switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+.toggle-slider {
+	position: absolute;
+	cursor: pointer;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background-color: var(--khaki);
+	border-radius: 4px;
+	outline: 0.5px solid var(--stroke);
+}
+.toggle-slider:before {
+	position: absolute;
+	content: "";
+	height: 20px;
+	width: 20px;
+	left: 4px;
+	bottom: 4px;
+	background-color: var(--white-snow);
+	border-radius: 2px;
+	transition: 0.2s;
+}
+input:checked + .toggle-slider:before {
+	transform: translateX(27px);
+}
+
+/* ========== ШТРАФЫ ========== */
+.fines {
+	margin-bottom: 80px;
+}
+/* ========== ШТРАФЫ ========== */
+.fines__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 48px;
+}
+.fine-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--bg-light);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-normal);
+    outline: 0.5px solid var(--stroke);
+}
+.fine-name {
+    font-size: 20px;
+    color: var(--black-brown);
+}
+.fine-price {
+    font-size: 32px;
+    color: var(--khaki);
+	text-align: right;
+	white-space: nowrap;
+}
+/* Для многострочных */
+.fine-item--multi {
+    align-items: flex-start;
+}
+.fine-price-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+.fine-price-wrapper .fine-price {
+    font-size: 32px;
+}
+.fine-note {
+    font-size: 20px;
+    color: var(--black-brown);
+	text-align: right;
+	flex-wrap: nowrap;
+}
+
+/* Планшет (≤1024px) */
+@media (max-width: 1024px) {
+    .fines__list {
+        gap: 16px;
+    }
+    .fine-item {
+        padding: 8px 16px;
+    }
+    .fine-price,
+    .fine-price-wrapper .fine-price {
+        font-size: 20px;
+    }
+    .fine-note {
+        font-size: 14px;
+    }
+    /* .fine-name оставляем 20px, если не нужно уменьшать */
+}
+
+/* Телефон (≤768px) */
+@media (max-width: 768px) {
+    .fines__list {
+        gap: 12px;
+		margin-bottom: 24px;
+    }
+    .fine-item {
+        padding: 8px;
+    }
+    .fine-name,
+    .fine-price,
+    .fine-price-wrapper .fine-price,
+    .fine-note {
+        font-size: 14px;
+    }
+}
+.fines__notes p {
+	font-size: 20px;
+	margin-bottom: 8px;
+}
+
+/* ========== АДАПТИВ ========== */
+@media (max-width: 1024px) {
+	.tariff-card:first-child {
+		min-width: auto;
+	}
+	.tariffs__title {
+		font-size: 60px;
+	}
+	.tariff-card__name, .tariff-card__prices, .insurance-card h3 {
+		font-size: 32px;
+	}
+	.tariff-card__desc, .insurance-card__list li, .insurance-card__toggle{
+		font-size: 20px;
+	}
+}
+@media (max-width: 768px) {
+	.insurance__grid {
+		flex-wrap: nowrap;
+		align-items: stretch;
+	}
+	.insurance-card {
+		flex: auto;
+	}
+	.tariffs__title {
+		font-size: 32px;
+	}
+	.tariffs__grid {
+		gap: 24px;
+	}
+	.tariff-card {
+		max-width: 100%;
+		width: 100%;
+	}
+	.tariff-card__name, .insurance-card h3 {
+		font-size: 20px;
+	}
+	.tariff-card__desc, .insurance-card__list li, .insurance-card__toggle{
+		font-size: 14px;
+	}
+	.tariff-card__prices {
+		font-size: 20px;
+	}
+	.insurance__grid {
+		flex-direction: row;
+		align-items: stretch;
+		gap: 24px;
+	}
+	.insurance-card {
+		flex: auto;
+		width: 100%;
+	}
+}
+@media (max-width: 480px) {
+	.tariffs{
+		margin-top: 48px;
+	}
+	.insurance__grid {
+		flex-direction: column;
+	}
+	.tariffs__grid {
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+	}
+	.tariff-card__btn {
+		font-size: 16px;
+	}
+	.fines__notes p {
+		font-size: 14px;
+	}
+	.tariffs__notes p {
+		font-size: 14px;
+	}
+}

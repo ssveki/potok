@@ -1,0 +1,636 @@
+/* ride.css – стили для карты, панелей, сканирования (поверх global.css) */
+
+/* ---------- Дополнительные переменные ---------- */
+:root {
+    --text-secondary: #5B5752;
+    --border-width: 0.5px;
+}
+
+/* ---------- Общие контейнеры ---------- */
+.app {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--white-snow);
+}
+.screen-map, .screen-scan {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.map-container {
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* ---------- Оверлей (затемнение) и глобальная кнопка закрытия ---------- */
+.map-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 15;
+    display: none;
+}
+.map-overlay .btn-close-panel {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 38px;
+    height: 38px;
+    background: var(--white-snow);
+    border-radius: var(--border-radius);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 30;
+    box-shadow: var(--shadow-normal);
+}
+.map-overlay .btn-close-panel::before {
+    content: url(img/icons/go.svg);
+	rotate: 180deg ;
+}
+.map-overlay .btn-close-panel:hover {
+    box-shadow: var(--shadow-hover);
+}
+@media (min-width: 768px) {
+    .map-overlay .btn-close-panel {
+        top: 24px;
+        left: 24px;
+    }
+}
+
+/* ---------- Мини-таймер ---------- */
+.mini-timer {
+    position: absolute;
+    bottom: 100px;
+    left: 16px;
+    background: var(--white-snow);
+    padding: 8px 16px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-normal);
+    z-index: 20;
+    display: flex;
+    gap: 12px;
+    align-items: baseline;
+    cursor: pointer;
+}
+.mini-timer-value {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--black-brown);
+}
+.mini-timer-cost {
+    font-size: 14px;
+    color: var(--amber);
+}
+
+/* ---------- Верхняя панель поиска ---------- */
+.search-panel {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    z-index: 10;
+    transition: opacity 0.2s;
+}
+.input-wrapper {
+    background: var(--white-snow);
+    border-radius: var(--border-radius);
+    border: var(--border-width) solid var(--stroke);
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--shadow-normal);
+}
+.search-icon {
+    width: 15px;
+    height: 15px;
+    background: var(--text-secondary);
+    mask: url('img/icons/search.svg') no-repeat center;
+    mask-size: contain;
+}
+.input-wrapper span {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+/* При открытии панелей поиск скрывается (класс .panel-open на body) */
+.panel-open .search-panel {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ---------- Нижняя панель (кнопка + навигация) – общая стилизация ---------- */
+.bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.bottom-panel {
+    background: var(--white-snow);
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    box-shadow: 0px -2px 4px rgba(46, 43, 40, 0.10);
+    padding: 8px 32px;
+    width: 100%;
+}
+.btn-scan {
+    margin-bottom: 16px;
+}
+.bottom-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-decoration: none;
+    color: var(--black-brown);
+    font-size: 14px;
+    width: 64px;
+}
+.nav-item.active {
+    color: var(--khaki);
+}
+.nav-icon {
+    width: 24px;
+    height: 24px;
+    background: var(--black-brown);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+}
+.nav-icon--menu { mask-image: url('img/icons/settings.svg'); }
+.nav-icon--map { mask-image: url('img/icons/map.svg'); }
+.nav-icon--profile { mask-image: url('img/icons/user.svg'); }
+
+/* Скрытие кнопки "Сканировать QR-код" во время поездки */
+.ride-active .btn-scan {
+    display: none;
+}
+
+/* ---------- Экран сканирования (фон + затемнение + квадрат) ---------- */
+.screen-scan {
+    z-index: 5;
+}
+/* Фоновое изображение на весь экран */
+.scan-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('img/qr.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+/* Затемнение поверх фона (не серый, а rgba) */
+#close-scan-btn {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 38px;
+    height: 38px;
+    background: var(--white-snow);
+    border-radius: var(--border-radius);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 30;
+    box-shadow: var(--shadow-normal);
+}
+#close-scan-btn::before {
+    content: url(img/icons/go.svg);
+	rotate: 180deg ;
+}
+@media (min-width: 768px) {
+    #close-scan-btn {
+        top: 24px;
+        left: 24px;
+    }
+}
+
+.screen-scan {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+}
+.scan-bg-img,
+.scan-overlay-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.scan-bg-img {
+    z-index: 1;
+}
+.scan-overlay-img {
+    z-index: 2;
+}
+.scan-text {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    text-align: center;
+    color: var(--black-brown);
+    font-size: 14px;
+    z-index: 3;
+    max-width: 290px;
+}
+@media (min-width: 768px) {
+    .scan-text {
+        font-size: 20px;
+        top: 30px;
+        left: 176px;
+        max-width: 400px;
+    }
+}
+
+/* ---------- Панели велосипеда и поездки ---------- */
+.bike-info-panel, .ride-panel {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    background: transparent;
+}
+.bike-card-panel, .ride-card {
+    background: var(--white-snow);
+    border-radius: 16px 16px 0 0;
+    padding: 16px;
+    box-shadow: 0px -4px 12px rgba(0, 0, 0, 0.1);
+}
+.bike-card, .ride-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.bike-header, .bike-mini {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+.bike-img, .bike-img-mini {
+    width: 99px;
+    height: 99px;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+}
+.bike-details, .bike-mini-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+.bike-name {
+    font-size: 20px;
+    color: var(--black-brown);
+}
+.bike-number {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+.bike-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+.icon-btn {
+	width: 40px;
+	height: 40px;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	background-size: 60%;
+	background-position: center;
+	background-repeat: no-repeat;
+	box-shadow: var(--shadow-normal);
+	transition: transform 0.25s, box-shadow 0.25s;
+	background-color: transparent;
+}
+.icon-sound {
+    background-image: url('img/icons/sound.svg');
+    background-color: var(--bg-light);
+}
+.icon-lock {
+    background-image: url('img/icons/open.svg');
+    background-size: 50%;
+    background-color: var(--bg-light);
+}
+.ride-card .bike-actions .icon-btn {
+    background-color: var(--bg-light);
+}
+.tariffs-slider {
+    display: flex;
+    overflow-x: auto;
+    gap: 12px;
+    padding-bottom: 8px;
+}
+.tariff-card {
+    flex: 0 0 120px;
+    border: var(--border-width) solid var(--stroke);
+    border-radius: var(--border-radius);
+    padding: 8px;
+    cursor: pointer;
+    background: var(--white-snow);
+}
+.tariff-card.active {
+    border: 1px solid var(--amber);
+    box-shadow: var(--shadow-hover);
+}
+.tariff-name, .tariff-price {
+    font-size: 14px;
+    color: var(--black-brown);
+}
+.tariff-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+.insurance-row {
+    padding: 8px 0;
+    border-bottom: var(--border-width) solid var(--stroke);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    cursor: pointer;
+    border-top: var(--border-width) solid var(--stroke);
+    border-bottom: var(--border-width) solid var(--stroke);
+}
+.insurance-title, .insurance-price {
+    color: var(--black-brown);
+}
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 47px;
+    height: 24px;
+}
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--khaki);
+    border-radius: 4px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: var(--white-snow);
+    border-radius: 2px;
+    transition: 0.2s;
+}
+input:checked + .slider:before {
+    transform: translateX(23px);
+}
+.insurance-more {
+    font-size: 14px;
+    color: var(--khaki);
+    text-decoration: underline;
+}
+.menu-links {
+    display: flex;
+    flex-direction: column;
+}
+.menu-link {
+    padding: 8px 0;
+    border-bottom: var(--border-width) solid var(--stroke);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    cursor: pointer;
+}
+.menu-link__text{
+    font-size: 14px;
+    color: var(--black-brown);
+}
+.menu-link__arrow {
+    width: 23px;
+    height: 16px;
+    background: var(--amber);
+    mask-image: url('img/icons/more.svg');
+    mask-size: contain;
+    mask-repeat: no-repeat;
+}
+.btn-start-ride, .btn-end-ride {
+    width: 100%;
+}
+.ride-status {
+    text-align: center;
+    font-size: 20px;
+    color: var(--black-brown);
+}
+.timer {
+    text-align: center;
+}
+.timer-label, .timer-cost {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+.timer-value {
+    font-size: 48px;
+    color: var(--black-brown);
+}
+.help-link {
+    padding: 8px 0;
+    border-top: var(--border-width) solid var(--stroke);
+    border-bottom: var(--border-width) solid var(--stroke);
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+    color: var(--black-brown);
+}
+
+/* ---------- Стили для всплывающих окон (попап) на карте (велосипед/парковка) ---------- */
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+    background: var(--white-snow);
+    box-shadow: var(--shadow-hover);
+    padding: 0;
+}
+.leaflet-popup-content {
+    margin: 12px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--black-brown);
+    max-width: 180px;
+}
+.leaflet-popup-content strong {
+    font-size: 16px;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--black-brown);
+}
+.leaflet-popup-content .popup-address {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 4px 0;
+}
+.select-bike-btn {
+    background: var(--amber);
+    color: var(--black-brown);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 6px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 8px;
+    width: 100%;
+    transition: background 0.2s;
+}
+.select-bike-btn:hover {
+    background: var(--amber-hover);
+}
+.leaflet-popup-tip {
+    background: var(--white-snow);
+}
+
+/* ---------- Управление зумом карты (справа по центру) ---------- */
+/* Контейнер кнопок зума – справа по центру */
+.leaflet-control-zoom {
+    position: absolute !important;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    z-index: 1000;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+/* Каждая кнопка зума */
+.leaflet-control-zoom a {
+    display: block;
+    width: 36px;
+    height: 36px;
+    background: var(--white-snow);
+    color: var(--black-brown);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 36px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow-normal);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.leaflet-control-zoom a:hover {
+    background: var(--bg-light);
+    box-shadow: var(--shadow-hover);
+}
+
+/* При открытых панелях – кнопки зума скрываются плавно */
+.panel-open .leaflet-control-zoom {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Стили попапов на карте */
+.leaflet-popup-content {
+    font-family: 'TTRounds', sans-serif;
+    color: #2E2B28;
+    margin: 12px 16px;
+    min-width: 180px;
+}
+.bike-name {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+.bike-id {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+.parking-title {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+.parking-address {
+    font-size: 20px;
+}
+.select-bike-btn {
+    background: var(--amber);
+    color: var(--black-brown);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: 6px 16px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 8px;
+    width: 100%;
+}
+.select-bike-btn:hover {
+    background: var(--amber-hover);
+}
+
+/* ---------- Адаптив для планшетов ---------- */
+@media (min-width: 768px) {
+    .btn-scan {
+        padding: 8px 24px;
+    }
+    .bottom-nav {
+        justify-content: center;
+        gap: 80px;
+    }
+    .bike-name {
+        font-size: 32px;
+    }
+    .tariff-card {
+        flex: 0 0 160px;
+        padding: 16px;
+    }
+    .tariff-name, .tariff-price {
+        font-size: 20px;
+    }
+    .mini-timer {
+        bottom: 120px;
+        left: 20px;
+    }
+}

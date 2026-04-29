@@ -1,0 +1,178 @@
+/* ========== auth.css — полная версия ========== */
+
+/* Страница аутентификации */
+.auth-page {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    padding: 60px 0 120px;
+}
+
+/* Карточка формы */
+.auth-card {
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--white-snow);
+    border-radius: 24px;
+    box-shadow: var(--shadow-hover);
+    padding: 32px;
+}
+
+/* Контейнер для кнопок-переключателей */
+.auth-tabs {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 32px;
+    border-bottom: none;
+}
+
+/* Стиль кнопок (неактивное состояние) */
+.auth-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--black-brown);
+    font-size: 18px;
+    font-weight: 500;
+    font-family: inherit;
+    padding: 12px 28px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Ховер для неактивной кнопки */
+.auth-tab:hover {
+    color: var(--khaki);
+}
+
+/* Активная кнопка (жёлтая) */
+#tab-login:checked ~ .auth-card .auth-tabs label[for="tab-login"],
+#tab-register:checked ~ .auth-card .auth-tabs label[for="tab-register"] {
+    box-shadow: var(--shadow-hover);
+}
+
+/* Скрываем радиокнопки переключения */
+.auth-switch {
+    display: none;
+}
+
+/* Панели форм — по умолчанию скрыты */
+.auth-panel {
+    display: none;
+}
+
+/* Показываем нужную панель в зависимости от выбранной радиокнопки */
+#tab-login:checked ~ .auth-card #login-panel {
+    display: block;
+}
+#tab-register:checked ~ .auth-card #register-panel {
+    display: block;
+}
+
+/* Стили групп ввода */
+.input-group {
+    margin-bottom: 20px;
+}
+.input-group label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: var(--black-brown);
+}
+.auth-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-family: inherit;
+    border: var(--border-width) solid var(--stroke);
+    border-radius: var(--border-radius);
+    background: var(--white-snow);
+    outline: none;
+    transition: 0.2s;
+}
+.auth-input:focus {
+    border-color: var(--amber);
+}
+
+/* Группа чекбокса */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+.checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    cursor: pointer;
+    border-radius: 4px;
+    accent-color: var(--khaki);
+}
+.checkbox-group label {
+    font-size: 14px;
+    color: var(--black-brown);
+    cursor: pointer;
+}
+.checkbox-group a {
+    color: var(--khaki);
+    text-decoration: underline;
+}
+
+/* Кнопка отправки формы */
+.auth-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    font-size: 18px;
+}
+
+/* Текст-переключатель (под формами) */
+.auth-switch-text {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+}
+.auth-switch-text a,
+.auth-switch-text label {
+    color: var(--khaki);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ===== АДАПТИВ ДЛЯ ТЕЛЕФОНОВ (только для страницы авторизации) ===== */
+@media (max-width: 560px) {
+    /* Убираем отступы только у контейнера внутри .auth-page */
+    .auth-page .container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    /* Убираем внешние отступы у основной секции */
+    .auth-page {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    /* Карточка занимает всю ширину, без скругления по бокам */
+    .auth-card {
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* Внутренние отступы для контента карточки */
+    .auth-card {
+        padding: 24px 16px;
+    }
+
+    /* Текстовые переключатели чуть меньше */
+    .auth-tab {
+        font-size: 20px;
+    }
+    .auth-tabs {
+        gap: 24px;
+    }
+}

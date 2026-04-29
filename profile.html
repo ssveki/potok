@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Поток | Профиль</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__container">
+            <a href="index.html" class="logo"></a>
+            <a href="index.html" class="nav__link">Перейти на сайт</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Карточка пользователя -->
+        <div class="profile__card">
+            <div class="profile__info">
+                <img class="profile__avatar" src="https://placehold.co/128x128" alt="Аватар">
+                <div class="profile__details">
+                    <div class="profile__name">Имя фамилия</div>
+                    <div class="profile__phone">Номер телефона</div>
+                    <a href="#" class="profile__link">Привязать карту</a>
+                </div>
+            </div>
+            <div class="profile__edit" aria-label="Редактировать профиль"></div>
+        </div>
+
+        <!-- Баланс и тариф -->
+        <div class="profile__stats">
+            <div class="stat-block">
+                <div class="stat-block__info">
+                    <div class="stat-block__label">Баланс</div>
+                    <a href="#" class="stat-block__action">Пополнить баланс</a>
+                </div>
+                <div class="stat-block__value">0 рублей</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-block__info">
+                    <div class="stat-block__label">Тариф</div>
+                    <a href="#" class="stat-block__action">Подключить тариф</a>
+                </div>
+                <div class="stat-block__value">Тариф не подключен</div>
+            </div>
+        </div>
+
+        <!-- История поездок -->
+        <div class="profile__history-title">История поездок</div>
+        <div class="rides-grid">
+            <div class="ride-card">
+                <div class="ride-card__header">
+                    <div class="ride-card__date">
+                        <span class="date-icon"></span>
+                        <time datetime="2026-04-21">21 апреля 2026</time>
+                    </div>
+                    <a href="#" class="ride-card__map-link">Посмотреть на карте</a>
+                </div>
+                <div class="ride-card__distance">2 км 800 м</div>
+                <div class="ride-card__route">ул. Богомякого, 32 - ул. Амурская, 42</div>
+            </div>
+            <div class="ride-card">
+                <div class="ride-card__header">
+                    <div class="ride-card__date">
+                        <span class="date-icon"></span>
+                        <time datetime="2026-04-16">16 апреля 2026</time>
+                    </div>
+                    <a href="#" class="ride-card__map-link">Посмотреть на карте</a>
+                </div>
+                <div class="ride-card__distance">900 м</div>
+                <div class="ride-card__route">ул. Чайковского, 30 - ул. Ленина, 145</div>
+            </div>
+            <div class="ride-card">
+                <div class="ride-card__header">
+                    <div class="ride-card__date">
+                        <span class="date-icon"></span>
+                        <time datetime="2025-10-09">9 октября 2025</time>
+                    </div>
+                    <a href="#" class="ride-card__map-link">Посмотреть на карте</a>
+                </div>
+                <div class="ride-card__distance">1 км 600 м</div>
+                <div class="ride-card__route">ул. Ленинградская, 67 - Площадь Ленина</div>
+            </div>
+        </div>
+
+        <!-- Меню -->
+        <div class="profile__menu">
+            <div class="menu-list">
+                <div class="menu-item">
+                    <span class="menu-item__text">Помощь</span>
+                    <span class="menu-item__arrow"></span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-item__text">Правила пользования</span>
+                    <span class="menu-item__arrow"></span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-item__text">Политика конфиденциальности</span>
+                    <span class="menu-item__arrow"></span>
+                </div>
+                <div class="menu-item">
+                    <span class="menu-item__text">Пользовательское соглашение</span>
+                    <span class="menu-item__arrow"></span>
+                </div>
+            </div>
+            <a href="auth.html" class="profile__logout">Выход из аккаунта</a>
+        </div>
+    </main>
+
+    <!-- Нижняя панель (кнопка сканирования + навигация) -->
+    <div class="bottom" id="main-bottom">
+        <div class="bottom-panel">
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item" data-screen="menu">
+                    <div class="nav-icon nav-icon--menu"></div>
+                    <span>Настройки</span>
+                </a>
+                <a href="ride.html" class="nav-item active" data-screen="map">
+                    <div class="nav-icon nav-icon--map"></div>
+                    <span>Карта</span>
+                </a>
+                <a href="profile.html" class="nav-item" data-screen="profile">
+                    <div class="nav-icon nav-icon--profile"></div>
+                    <span>Профиль</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <script src="css/ride.js"></script>
+</body>
+</html>

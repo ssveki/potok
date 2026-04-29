@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Поток | О компании</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__container">
+            <a href="index.html" class="logo"></a>
+            <nav class="nav nav--desktop">
+            <a href="about.html" class="nav__link">О нас</a>
+            <a href="tariffs.html" class="nav__link">Тарифы</a>
+            <a href="auth.html" class="btn btn--green btn--small">Войти</a>
+            </nav>
+            <button class="burger" id="burgerButton"></button>
+            <div class="mobile-menu-panel" id="mobilePanel">
+            <div class="mobile-menu-links">
+                <a href="auth.html">Войти</a>
+                <a href="about.html">О нас</a>
+                <a href="tariffs.html">Тарифы</a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Блок "О компании" -->
+        <section class="about-company">
+        <div class="container">
+            <h1 class="about-company__title">О компании</h1>
+            <div class="about-company__content">
+            <div class="about-company__text">
+                <h2>Поток</h2>
+                <p>Мы — современный сервис проката велосипедов в Чите и Забайкальском крае. Наша миссия — сделать городскую мобильность удобной, доступной и экологичной.</p>
+                <p>С 2023 года мы помогаем жителям и гостям города передвигаться быстро и с удовольствием. В нашем парке более 200 велосипедов, расположенных по всему городу.</p>
+                <p>Мы постоянно развиваемся, расширяем географию и улучшаем качество обслуживания, чтобы каждая поездка была комфортной и безопасной.</p>
+            </div>
+            <img src="css/img/workers.png" alt="Велосипеды Поток" class="about-company__image">
+            </div>
+        </div>
+        </section>
+
+        <!-- Блок "Новости" -->
+        <section class="news">
+        <div class="container">
+            <h2 class="section-title heading">Новости</h2>
+            <div class="news__grid">
+            <article class="news-card">
+                <div class="news-card__content">
+                <div class="news-card__date">
+                    <span class="date-icon"></span>
+                    <time datetime="2026-04-15">15 апреля 2026</time>
+                </div>
+                <h3 class="news-card__title">Новые парковки</h3>
+                <p class="news-card__text">Мы расширили сеть и добавили 4 новых парковки в различных районах города.</p>
+                </div>
+                <img src="css/img/news/parkings.png" alt="Новые парковки" class="news-card__image">
+            </article>
+            <article class="news-card">
+                <div class="news-card__content">
+                <div class="news-card__date">
+                    <span class="date-icon"></span>
+                    <time datetime="2026-04-01">1 апреля 2026</time>
+                </div>
+                <h3 class="news-card__title">Открытие сезона</h3>
+                <p class="news-card__text">По всему городу снова доступны велосипеды, берите и катайтесь в любое время.</p>
+                </div>
+                <img src="css/img/news/season.png" alt="Открытие сезона" class="news-card__image">
+            </article>
+            <article class="news-card">
+                <div class="news-card__content">
+                <div class="news-card__date">
+                    <span class="date-icon"></span>
+                    <time datetime="2026-03-16">16 марта 2026</time>
+                </div>
+                <h3 class="news-card__title">Подготовка к сезону</h3>
+                <p class="news-card__text">Уже готовим велосипеды для ваших покатушек, чтобы вы могли кататься с комфортом.</p>
+                </div>
+                <img src="css/img/news/repair.png" alt="Подготовка к сезону" class="news-card__image">
+            </article>
+            </div>
+            <div class="news__button">
+            <a href="#contacts" class="btn btn--green">Больше новостей у нас в соцсетях</a>
+            </div>
+        </div>
+        </section>
+
+        <!-- Блок "Часто задаваемые вопросы" -->
+        <section class="faq">
+        <div class="container">
+            <h2 class="section-title heading">Часто задаваемые вопросы</h2>
+            <div class="faq__wrapper">
+            <div class="contact__form">
+                <h2 class="contact__form--title">Если у вас остались вопросы</h2>
+                <p class="contact__form--text">Найдите свой ответ в нашем чат-боте Telegram или задайте свой вопрос</p>
+                <div class="input-field" role="textbox" contenteditable="plaintext-only"></div>
+                <button class="btn btn--green">Отправить</button>
+                <p class="policy-text">Нажимая кнопку “Отправить” вы соглашаетесь с <a href="error.html">политикой конфиденциальности</a>.</p>
+            </div>
+            <div class="faq__list">
+                <div class="faq-item">
+                <div class="faq-item__question">Не получается начать поездку, что делать?</div>
+                <div class="faq-item__icon"></div>
+                </div>
+                <div class="faq-item">
+                <div class="faq-item__question">Велосипед сломан или не едет</div>
+                <div class="faq-item__icon"></div>
+                </div>
+                <div class="faq-item">
+                <div class="faq-item__question">Не могу завершить поездку, как быть?</div>
+                <div class="faq-item__icon"></div>
+                </div>
+                <div class="faq-item">
+                <div class="faq-item__question">Где и как можно кататься?</div>
+                <div class="faq-item__icon"></div>
+                </div>
+                <div class="faq-item">
+                <div class="faq-item__question">Что делать, если попал в аварийную ситуацию?</div>
+                <div class="faq-item__icon"></div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- Блок "Наши контакты" -->
+        <section class="contacts-page">
+        <div class="container">
+            <h2 class="section-title heading" id="contacts">Наши контакты</h2>
+            <div class="contacts-page__grid">
+            <div class="contact-card">
+                <div class="contact-card__icon contact-card__icon--phone"></div>
+                <div class="contact-card__label">Телефон</div>
+                <div class="contact-card__value">+7 (914) 000 00 00</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-card__icon contact-card__icon--email"></div>
+                <div class="contact-card__label">Почта</div>
+                <div class="contact-card__value">potok_chita@mail.ru</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-card__icon contact-card__icon--location"></div>
+                <div class="contact-card__label">Расположение</div>
+                <div class="contact-card__value">Забайкальский край, г. Чита</div>
+            </div>
+            <div class="contact-card">
+                <div class="card__icons">
+                    <div class="contact-card__icon contact-card__icon--social"></div>
+                    <div class="contact-card__icon contact-card__icon--social-two"></div>
+                </div>
+                <div class="contact-card__label">Соцсети</div>
+                <div class="contact-card__value">@potok_chita</div>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- CTA-баннер (общий, берется из global, но для этой страницы оставим отдельно) -->
+        <div class="banner">
+        <div class="banner__bg"></div>
+        <div class="banner__overlay">
+            <div class="banner__container">
+            <h2 class="banner__title">Арендуйте велосипед прямо сейчас</h2>
+            <p class="banner__text">В мобильной версии сайта или в приложении на Android</p>
+            <div class="banner__buttons">
+                <a href="auth.html" class="btn btn--yellow">Начать поездку</a>
+                <a href="error.html" class="btn btn--green">Скачать приложение</a>
+            </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+    <div class="container footer__container">
+        <div class="footer__brand">
+        <a href="index.html" class="logo logo--footer"></a>
+        <p>Аренда велосипедов в Чите</p>
+        </div>
+        <div class="footer__nav">
+        <a href="index.html" class="footer__link">Главная</a>
+        <a href="about.html" class="footer__link">О нас</a>
+        <a href="tariffs.html" class="footer__link">Тарифы</a>
+        </div>
+        <div class="footer__contacts">
+        <p class="footer__contacts-title">Наши контакты:</p>
+        <ul class="footer__contact-list">
+            <li>+7 (914) 000 00 00</li>
+            <li>potok_chita@mail.ru</li>
+        </ul>
+        </div>
+        <div class="footer__social">
+        <a href="error.html" class="social-icon social-icon--tg" aria-label="Telegram"></a>
+        <a href="error.html" class="social-icon social-icon--vk" aria-label="ВКонтакте"></a>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <div class="container footer__bottom-inner">
+        <p>© 2026 | поток</p>
+        <a href="error.html" class="footer__policy">Политика конфиденциальности</a>
+        </div>
+    </div>
+    </footer>
+
+    <script src="css/script.js"></script>
+</body>
+</html>

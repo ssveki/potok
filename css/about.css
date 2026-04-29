@@ -1,0 +1,316 @@
+/* ========== БЛОК "О КОМПАНИИ" ========== */
+.about-company {
+	margin-top: 48px;
+	margin-bottom: 80px;
+}
+.about-company__title {
+	font-size: 64px;
+	text-align: center;
+	margin-bottom: 48px;
+}
+.about-company__content {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px;
+	justify-content: space-between;
+	align-items: center;
+}
+.about-company__text {
+	flex: 1 1 45%;
+	max-width: 582px;
+}
+.about-company__text h2 {
+	font-size: 32px;
+    text-align: left;
+	margin-bottom: 14px;
+}
+.about-company__text p {
+	font-size: 20px;
+	line-height: 1.2;
+	margin-bottom: 14px;
+}
+.about-company__image {
+	flex: 1 1 45%;
+	max-width: 572px;
+	width: 100%;
+	max-height: 300px;
+	object-fit: cover;
+	border-radius: var(--border-radius);
+	box-shadow: var(--shadow-normal);
+}
+
+/* ========== НОВОСТИ ========== */
+.news {
+	margin-bottom: 80px;
+}
+.news__grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px;
+	justify-content: center;
+	margin-bottom: 48px;
+}
+.news-card {
+	flex: 1 1 300px;
+	max-width: 405px;
+	border-radius: var(--border-radius);
+	outline: var(--border-width) solid var(--amber);
+	overflow: hidden;
+	transition: box-shadow 0.2s;
+}
+.news-card:hover {
+	box-shadow: var(--shadow-normal);
+}
+.news-card__content {
+	padding: 16px;
+}
+.news-card__date {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+.date-icon {
+	display: inline-block;
+	width: 16px;
+	height: 18px;
+	background: var(--khaki);
+	mask: url('img/icons/month.svg') center/contain no-repeat;
+	mask-size: contain;
+}
+.news-card__date time {
+	font-size: 14px;
+	color: var(--khaki);
+}
+.news-card__title {
+	font-size: 32px;
+	margin-bottom: 8px;
+}
+.news-card__text {
+	font-size: 20px;
+}
+.news-card__image {
+	width: 100%;
+	height: 206px;
+	object-fit: cover;
+	display: block;
+}
+.news__button {
+	text-align: center;
+}
+
+/* ========== FAQ (ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ) ========== */
+.faq {
+	margin-bottom: 80px;
+}
+.faq__wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 48px;
+	justify-content: space-between;
+}
+.contact__wrapper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 48px;
+	justify-content: space-between;
+}
+.contact__form, .contact__info {
+	flex: 1 1 45%;
+	min-width: 280px;
+}
+.contact__form h2, .contact__info h2 {
+	margin-bottom: 24px;
+	text-align: left;
+}
+.contact__form p {
+	margin-bottom: 16px;
+}
+.input-field {
+	width: 100%;
+	height: 40px;
+	background: var(--white-snow);
+	border: var(--border-width) solid var(--stroke);
+	border-radius: 4px;
+	margin: 16px 0;
+	padding: 8px;
+	outline: none;
+}
+.input-field:focus {
+	border-color: var(--amber);
+}
+.contact__form .btn {
+	margin: 8px 0;
+}
+.policy-text {
+	color: var(--stroke);
+}
+.policy-text a {
+	color: var(--stroke);
+	text-decoration: underline;
+}
+.faq__list {
+	flex: 1 1 45%;
+	max-width: 656px;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.faq-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 12px 8px;
+	background: var(--white-snow);
+	border: var(--border-width) solid var(--stroke);
+	border-radius: 4px;
+	box-shadow: var(--shadow-normal);
+	cursor: pointer;
+	transition: box-shadow 0.2s;
+}
+.faq-item:hover {
+	box-shadow: var(--shadow-hover);
+}
+.faq-item__question {
+	font-size: 20px;
+	color: var(--black-brown);
+	flex: 1;
+}
+.faq-item__icon {
+	width: 20px;
+	height: 20px;
+	background: var(--amber);
+	mask: url('img/icons/add.svg') center/contain no-repeat;
+	mask-size: contain;
+	transition: background 0.2s, transform 0.2s;
+}
+.faq-item:hover .faq-item__icon {
+	background: var(--khaki);
+}
+
+/* ========== КОНТАКТЫ НА СТРАНИЦЕ ========== */
+.contacts-page {
+	margin-bottom: 80px;
+}
+.contacts-page__grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 32px;
+	justify-content: space-between;
+}
+.contact-card {
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+}
+.contact-card__icon {
+	width: 63px;
+	height: 63px;
+	background: var(--amber);
+	mask-size: contain;
+	mask-repeat: no-repeat;
+	mask-position: center;
+}
+.contact-card__icon--phone {
+	mask-image: url('img/icons/phone.svg');
+}
+.contact-card__icon--email {
+	mask-image: url('img/icons/mail.svg');
+}
+.contact-card__icon--location {
+	mask-image: url('img/icons/geo.svg');
+}
+.card__icons{
+	display: flex;
+	gap: 12px;
+}
+.contact-card__icon--social {
+	mask-image: url('img/icons/vk.svg');
+}
+.contact-card__icon--social-two {
+	mask-image: url('img/icons/tg.svg');
+}
+.contact-card__label {
+	font-size: 20px;
+}
+.contact-card__value {
+	font-size: 20px;
+}
+
+/* ========== АДАПТИВ ========== */
+@media (max-width: 1024px) {
+	.about-company__title {
+		font-size: 48px;
+	}
+	.about-company__text h2 {
+		font-size: 28px;
+	}
+	.about-company__text p {
+		font-size: 18px;
+	}
+	.news-card__title {
+		font-size: 28px;
+	}
+	.news-card__text {
+		font-size: 18px;
+	}
+	.faq__form h3 {
+		font-size: 28px;
+	}
+	.faq__form p, .faq-item__question {
+		font-size: 18px;
+	}
+	.contact-card__label, .contact-card__value {
+		font-size: 18px;
+	}
+}
+@media (max-width: 768px) {
+	.about-company__content {
+		flex-direction: column;
+		align-items: center;
+	}
+	.about-company__text, .about-company__image {
+		max-width: 100%;
+	}
+	.news__grid {
+		flex-direction: column;
+		align-items: center;
+	}
+	.news-card {
+		max-width: 100%;
+	}
+	.faq__wrapper {
+		flex-direction: column;
+	}
+	.contacts-page__grid {
+		flex-direction: column;
+		align-items: center;
+		gap: 48px;
+	}
+	.contact-card {
+		width: 100%;
+		max-width: 300px;
+	}
+	.about-company__title {
+		font-size: 32px;
+	}
+	.news-card__title {
+		font-size: 20px;
+	}
+	.news-card__text, .faq__form p, .faq-item__question, .contact-card__label, .contact-card__value {
+		font-size: 14px;
+	}
+}
+@media (max-width: 480px) {
+	.about-company__title {
+		font-size: 32px;
+	}
+	.contact__form--title{
+		font-size: 20px;
+	}
+	.contact__form--text{
+		font-size: 14px;
+	}
+}

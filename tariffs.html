@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Поток | Тарифы</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/tariffs.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header__container">
+            <a href="index.html" class="logo"></a>
+            <nav class="nav nav--desktop">
+            <a href="about.html" class="nav__link">О нас</a>
+            <a href="tariffs.html" class="nav__link">Тарифы</a>
+            <a href="auth.html" class="btn btn--green btn--small">Войти</a>
+            </nav>
+            <button class="burger" id="burgerButton"></button>
+            <div class="mobile-menu-panel" id="mobilePanel">
+            <div class="mobile-menu-links">
+                <a href="auth.html">Войти</a>
+                <a href="about.html">О нас</a>
+                <a href="tariffs.html">Тарифы</a>
+            </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Блок тарифов -->
+        <section class="tariffs">
+        <div class="container">
+            <h1 class="tariffs__title">Тарифы</h1>
+            <div class="tariffs__grid">
+            <!-- Поминутный -->
+            <div class="tariff-card">
+                <div class="tariff-card__inner">
+                <h2 class="tariff-card__name">Поминутный</h2>
+                <img src="css/img/icons/timer.svg" alt="Поминутно" class="tariff-card__icon tariff-card__icon--timer">
+                <div class="tariff-card__prices">
+                    <div>Старт - 30 рублей</div>
+                    <div>Минута - 4 рубля</div>
+                </div>
+                <p class="tariff-card__desc">Платите только за время поездки без перерывов и ограничений. Идеально для коротких поездок.</p>
+                </div>
+                <a href="auth.html" class="btn btn--yellow tariff-card__btn">Начать поездку поминутно</a>
+            </div>
+            <!-- Суточный -->
+            <div class="tariff-card">
+                <div class="tariff-card__inner">
+                <h2 class="tariff-card__name">Суточный</h2>
+                <img src="css/img/icons/day.svg" alt="Суточный" class="tariff-card__icon tariff-card__icon--daily">
+                <div class="tariff-card__prices">200 рублей<br>за 24 часа</div>
+                <p class="tariff-card__desc">Выгодно для нескольких поездок в течение суток.</p>
+                </div>
+                <a href="auth.html" class="btn btn--green tariff-card__btn">Выбрать тариф</a>
+            </div>
+            <!-- Месячный -->
+            <div class="tariff-card">
+                <div class="tariff-card__inner">
+                <h2 class="tariff-card__name">Месячный</h2>
+                <img src="css/img/icons/month.svg" alt="Месячный" class="tariff-card__icon tariff-card__icon--monthly">
+                <div class="tariff-card__prices">700 рублей<br>за 30 дней</div>
+                <p class="tariff-card__desc">Идеально для регулярного использования.</p>
+                </div>
+                <a href="auth.html" class="btn btn--yellow tariff-card__btn">Выбрать тариф</a>
+            </div>
+            <!-- Сезонный -->
+            <div class="tariff-card">
+                <div class="tariff-card__inner">
+                <h2 class="tariff-card__name">Сезонный</h2>
+                <img src="css/img/icons/season.svg" alt="Сезонный" class="tariff-card__icon tariff-card__icon--seasonal">
+                <div class="tariff-card__prices">
+                    2500 рублей<br>за сезон
+                    <span class="tariff-card__small">(с апреля по октябрь)</span>
+                </div>
+                <p class="tariff-card__desc">Наиболее выгодный вариант для активного сезона.</p>
+                </div>
+                <a href="auth.html" class="btn btn--green tariff-card__btn">Выбрать тариф</a>
+            </div>
+            </div>
+            <div class="tariffs__notes">
+            <p>Важно: при всех тарифах кроме поминутного поездка 30 минут - бесплатно, далее по поминутному.</p>
+            <p>Обязательный перерыв между поездками - 5 минут.</p>
+            </div>
+        </div>
+        </section>
+
+        <!-- Страхование -->
+        <section class="insurance">
+        <div class="container">
+            <h2 class="section-title heading">Страхование</h2>
+            <div class="insurance__grid">
+            <!-- Базовая страховка -->
+            <div class="insurance-card insurance-card--basic">
+                <h3>Базовая страховка</h3>
+                <p class="insurance-card__sub">(включена в стоимость поездки)</p>
+                <ul class="insurance-card__list">
+                <li><span class="check-yes"></span>Покрывает только вред вашему здоровью<br> (до 100 000 ₽ при травме).</li>
+                <li><span class="check-no"></span>Ущерб, который вы причинили другим людям, их имуществу или велосипеду.</li>
+                </ul>
+            </div>
+            <!-- Расширенная страховка -->
+            <div class="insurance-card insurance-card--extended">
+                <h3>Расширенная страховка</h3>
+                <p class="insurance-card__sub">(29 ₽ за поездку)</p>
+                <ul class="insurance-card__list">
+                <li><span class="check-yes"></span>Покрывает вред вашему здоровью<br> (до 2 000 000 ₽).</li>
+                <li><span class="check-yes"></span>Покрывает вред здоровью других людей<br> (до 2 000 000 ₽).</li>
+                <li><span class="check-yes"></span>Покрывает ущерб имуществу третьих лиц<br> (до 100 000 ₽).</li>
+                </ul>
+                <div class="insurance-card__toggle">
+                <span>Подключите в начале поездки</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                </div>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <!-- Штрафы -->
+        <section class="fines">
+        <div class="container">
+            <h2 class="section-title heading">При несоблюдении правил действуют штрафы</h2>
+            <div class="fines__list">
+            <div class="fine-item">
+                <span class="fine-name">Поездка вдвоём на одном велосипеде</span>
+                <span class="fine-price">5 000 руб.</span>
+            </div>
+            <div class="fine-item">
+                <span class="fine-name">Управление велосипедом лицом младше 16 лет</span>
+                <span class="fine-price">8 000 руб.</span>
+            </div>
+            <div class="fine-item">
+                <span class="fine-name">Неспешивание на пешеходном переходе</span>
+                <span class="fine-price">1 000 руб.</span>
+            </div>
+            <div class="fine-item">
+                <span class="fine-name">Поездка в состоянии алкогольного или наркотического опьянения</span>
+                <span class="fine-price">100 000 руб.</span>
+            </div>
+            <div class="fine-item fine-item--multi">
+                <span class="fine-name">Повреждение велосипеда (царапины, сломанное крыло, сиденье и т.п.)</span>
+                <div class="fine-price-wrapper">
+                    <span class="fine-price">до 5 000 ₽</span>
+                    <span class="fine-note">за каждую деталь</span>
+                </div>
+            </div>
+            <div class="fine-item fine-item--multi">
+                <span class="fine-name">Серьёзное повреждение (сломанная рама, кража/поломка электроники)</span>
+                <div class="fine-price-wrapper">
+                    <span class="fine-price">до 10 000–30 000 ₽</span>
+                    <span class="fine-note">(вплоть до полной стоимости велосипеда)</span>
+                </div>
+            </div>
+        </div>
+            <div class="fines__notes">
+            <p>Внимание:</p> 
+            <p>Умышленная порча велосипедов (вандализм) влечёт за собой уголовную ответственность с реальным сроком лишения свободы до 5 лет, а не только штраф.</p>
+            </div>
+        </div>
+        </section>
+
+        <!-- CTA-баннер (общий, из global.css) -->
+        <div class="banner">
+        <div class="banner__bg"></div>
+        <div class="banner__overlay">
+            <div class="banner__container">
+            <h2 class="banner__title">Арендуйте велосипед прямо сейчас</h2>
+            <p class="banner__text">В мобильной версии сайта или в приложении на Android</p>
+            <div class="banner__buttons">
+                <a href="auth.html" class="btn btn--yellow">Начать поездку</a>
+                <a href="error.html" class="btn btn--green">Скачать приложение</a>
+            </div>
+            </div>
+        </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+    <div class="container footer__container">
+        <div class="footer__brand">
+        <a href="index.html" class="logo logo--footer"></a>
+        <p>Аренда велосипедов в Чите</p>
+        </div>
+        <div class="footer__nav">
+        <a href="index.html" class="footer__link">Главная</a>
+        <a href="about.html" class="footer__link">О нас</a>
+        <a href="tariffs.html" class="footer__link">Тарифы</a>
+        </div>
+        <div class="footer__contacts">
+        <p class="footer__contacts-title">Наши контакты:</p>
+        <ul class="footer__contact-list">
+            <li>+7 (914) 000 00 00</li>
+            <li>potok_chita@mail.ru</li>
+        </ul>
+        </div>
+        <div class="footer__social">
+        <a href="error.html" class="social-icon social-icon--tg" aria-label="Telegram"></a>
+        <a href="error.html" class="social-icon social-icon--vk" aria-label="ВКонтакте"></a>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <div class="container footer__bottom-inner">
+        <p>© 2026 | поток</p>
+        <a href="error.html" class="footer__policy">Политика конфиденциальности</a>
+        </div>
+    </div>
+    </footer>
+
+    <script src="css/script.js"></script>
+</body>
+</html>
