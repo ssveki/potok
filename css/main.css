@@ -174,7 +174,15 @@
   }
 }
 
-/* ========== ШАГИ (КАК НАЧАТЬ ПОЕЗДКУ) ========== */
+@media (max-width: 768px) {
+	
+}
+@media (max-width: 480px) {
+	
+}
+
+
+
 /* Блок "Как начать поездку" */
 .steps {
   margin-bottom: 80px;
@@ -450,9 +458,11 @@
 .contact__form h2, .contact__info h2 {
 	margin-bottom: 24px;
 	text-align: left;
+	font-size: 32px;
 }
 .contact__form p {
 	margin-bottom: 16px;
+	font-size: 20px;
 }
 .input-field {
 	width: 100%;
@@ -479,6 +489,7 @@
 }
 .contact__label {
 	margin-bottom: 8px;
+	font-size: 20px;
 }
 .contact__list {
 	list-style: none;
@@ -571,6 +582,18 @@
 	.contact__wrapper {
 		flex-direction: column;
 		gap: 32px;
+	}
+	.contact__form h2, .contact__info h2 {
+	font-size: 20px;
+	}
+	.contact__form p {
+		font-size: 14px;
+	}
+	.contact__label {
+	font-size: 14px;
+	}
+	.contact__list li {
+		font-size: 14px !important;
 	}
 }
 @media (max-width: 480px) {

@@ -122,9 +122,11 @@
 .contact__form h2, .contact__info h2 {
 	margin-bottom: 24px;
 	text-align: left;
+	font-size: 32px;
 }
 .contact__form p {
 	margin-bottom: 16px;
+	font-size: 20px;
 }
 .input-field {
 	width: 100%;
@@ -284,6 +286,9 @@
 	.faq__wrapper {
 		flex-direction: column;
 	}
+	.faq__list{
+		max-width: 100%;
+	}
 	.contacts-page__grid {
 		flex-direction: column;
 		align-items: center;
@@ -300,6 +305,12 @@
 		font-size: 20px;
 	}
 	.news-card__text, .faq__form p, .faq-item__question, .contact-card__label, .contact-card__value {
+		font-size: 14px;
+	}
+	.contact__form h2, .contact__info h2 {
+	font-size: 20px;
+	}
+	.contact__form p {
 		font-size: 14px;
 	}
 }

@@ -456,4 +456,10 @@ p {
 	.btn--large {
 		padding: 8px 32px;
 	}
+	.footer__link {
+		font-size: 14px;
+	}
+	.footer__contact-list li {
+		font-size: 14px;
+	}
 }
