@@ -85,6 +85,7 @@ function initMap() {
     // --- ПАРКОВКИ (реальные адреса и координаты в Чите) ---
     const parks = [
         { lat: 52.033497, lng: 113.500843, address: 'Площадь Ленина' },
+        { lat: 52.0387, lng: 113.5026, address: '"ГПОУ ЧТОТиБ", ул. Бабушкина, 66' },
         { lat: 52.0312, lng: 113.5045, address: 'Театральная Площадь' },
         { lat: 52.0408, lng: 113.5242, address: 'Парк "СибВО", ул. Кайдаловская, 24' },
         { lat: 52.04444, lng: 113.470552, address: 'Парк Победы' },
@@ -120,31 +121,32 @@ function initMap() {
     const allBikes = [];
 
     parks.forEach((park, idx) => {
-        let numBikes = 0;
-        const rand = Math.random();
-        if (rand < 0.3) numBikes = 0;
-        else if (rand < 0.6) numBikes = 1;
-        else if (rand < 0.8) numBikes = 2;
-        else numBikes = 3;
+    let numBikes = 0;
+    const rand = Math.random();
+    // Новое распределение: 10% – 0 велосипедов, 40% – 1, 50% – 2
+    // Среднее = 1.4 (было 1.3), максимум – 2
+    if (rand < 0.1) numBikes = 0;
+    else if (rand < 0.5) numBikes = 1;
+    else numBikes = 2;
 
-        for (let i = 0; i < numBikes; i++) {
-            const latOffset = getRandomOffset();
-            const lngOffset = getRandomOffset();
-            const bikeLat = park.lat + latOffset;
-            const bikeLng = park.lng + lngOffset;
+    for (let i = 0; i < numBikes; i++) {
+        const latOffset = getRandomOffset();
+        const lngOffset = getRandomOffset();
+        const bikeLat = park.lat + latOffset;
+        const bikeLng = park.lng + lngOffset;
 
-            const bikeType = bikeTypes[Math.floor(Math.random() * bikeTypes.length)];
-            const bikeNumber = String(idx + 1).padStart(2, '0') + String(i + 1).padStart(3, '0');
+        const bikeType = bikeTypes[Math.floor(Math.random() * bikeTypes.length)];
+        const bikeNumber = String(idx + 1).padStart(2, '0') + String(i + 1).padStart(3, '0');
 
-            allBikes.push({
-                lat: bikeLat,
-                lng: bikeLng,
-                name: bikeType,
-                number: bikeNumber,
-                img: bikeImages[bikeType]
-            });
-        }
-    });
+        allBikes.push({
+            lat: bikeLat,
+            lng: bikeLng,
+            name: bikeType,
+            number: bikeNumber,
+            img: bikeImages[bikeType]
+        });
+    }
+});
 
     // --- Отображаем велосипеды (с кнопкой "Выбрать") ---
     allBikes.forEach(bike => {
